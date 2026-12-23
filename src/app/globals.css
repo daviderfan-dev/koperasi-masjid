@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-hijau: #0f4d3a;
+  --color-daun: #2f7d5b;
+  --color-mint: #eaf4ee;
+  --color-emas: #c99a3b;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 5rem; }
+:focus-visible { outline: 3px solid var(--color-emas); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5 py-14 sm:py-20 md:py-24; }
+  .h2 { @apply mb-10 text-3xl font-bold tracking-tight text-hijau md:text-4xl; }
+  .btn { @apply inline-block rounded-full bg-hijau px-6 py-3 font-semibold text-white hover:bg-daun; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---- Interaksi & gerak: cepat, tidak mengganggu ---- */
+.btn { min-height: 2.75rem; text-align: center; transition: background-color 140ms ease-out, transform 140ms ease-out; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { cursor: not-allowed; pointer-events: none; }
+
+@media (hover: hover) {
+  .lift { transition: transform 160ms ease-out, box-shadow 160ms ease-out; }
+  .lift:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgb(15 77 58 / 0.35); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* muncul saat hero dimuat */
+  .enter { animation: rise 450ms ease-out both; }
+  /* muncul saat digulir; jika browser tidak mendukung, konten tetap tampil biasa */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.tnum { font-variant-numeric: tabular-nums; }
