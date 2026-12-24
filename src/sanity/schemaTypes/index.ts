@@ -1,7 +1,10 @@
 import { type SchemaTypeDefinition } from 'sanity';
 import { memberRegistration } from './memberRegistration';
-import { landingPage } from './landingPage';
+import { aboutSection } from './aboutSection';
+import { activitiesSection } from './activitiesSection';
+import { heroSection } from './heroSection';
+
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [memberRegistration, landingPage],
+  types: [memberRegistration, aboutSection, activitiesSection, heroSection],
 };
