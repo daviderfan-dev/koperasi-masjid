@@ -65,14 +65,24 @@ export async function POST(req: NextRequest) {
   const doc = {
     _id: docId,
     _type: 'memberRegistration',
-    fullName: name.trim(),
+    fullName: fullName.trim(),
     whatsapp: whatsapp.trim(),
-    serviceInterest: service.trim(),
+    serviceInterest: serviceInterest.trim(),
     status: 'new',
     idempotencyKey: docId,
     submittedAt: new Date().toISOString(),
   };
 
+  const sanityWriteClient = getSanityWriteClient();
+
+  if (!sanityWriteClient) {
+    return NextResponse.json(
+      { error: 'Konfigurasi Sanity server belum lengkap.' },
+      { status: 500 }
+    );
+  }
+
+  const created = await sanityWriteClient.createOrReplace(doc);
   return NextResponse.json(
     { id: created._id, status: 'PENDING', duplicate: false },
     { status: 201 }
