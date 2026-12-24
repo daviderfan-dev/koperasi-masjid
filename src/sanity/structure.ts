@@ -22,15 +22,19 @@ export const structure: StructureResolver = (S) =>
         .id('principlesSection')
         .child(S.document().schemaType('principlesSection').documentId('principlesSection').title('Prinsip Koperasi')),
       S.listItem()
-        .title('4. Cara Bergabung')
+        .title('4. Pengurus & Pengawas')
+        .id('managementSection')
+        .child(S.document().schemaType('managementSection').documentId('managementSection').title('Pengurus & Pengawas')),
+      S.listItem()
+        .title('5. Cara Bergabung')
         .id('membershipSection')
         .child(S.document().schemaType('membershipSection').documentId('membershipSection').title('Cara Bergabung')),
       S.listItem()
-        .title('5. Kegiatan Koperasi')
+        .title('6. Kegiatan Koperasi')
         .id('activitiesSection')
         .child(S.document().schemaType('activitiesSection').documentId('activitiesSection').title('Kegiatan Koperasi')),
       S.listItem()
-        .title('6. Footer & Kontak')
+        .title('7. Footer & Kontak')
         .id('footerSection')
         .child(S.document().schemaType('footerSection').documentId('footerSection').title('Footer & Kontak')),
       S.divider(),

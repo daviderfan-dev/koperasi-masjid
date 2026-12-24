@@ -7,6 +7,7 @@ import { membershipSection } from './membershipSection';
 import { activitiesSection } from './activitiesSection';
 import { footerSection } from './footerSection';
 import { memberRegistration } from './memberRegistration';
+import { managementSection } from './managementSection';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -14,6 +15,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     heroSection,
     aboutSection,
     principlesSection,
+    managementSection,
     membershipSection,
     activitiesSection,
     footerSection,
