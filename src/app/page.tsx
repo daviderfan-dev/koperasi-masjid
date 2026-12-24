@@ -7,6 +7,7 @@ import MembershipSteps from "@/components/MembershipSteps";
 import Navbar from "@/components/Navbar";
 import PrinciplesSection from "@/components/PrinciplesSection";
 import ServicesSection from "@/components/ServicesSection";
+import Reveal from "@/components/Reveal";
 
 export default function Home() {
   return (
@@ -14,12 +15,12 @@ export default function Home() {
       <Navbar />
       <main>
         <HeroSection />
-        <ServicesSection />
-        <AboutVisiMisi />
-        <PrinciplesSection />
-        <MembershipSteps />
-        <ActivitiesSection />
-        <FaqAndRegister />
+        <Reveal delay={200}><ServicesSection /> </Reveal>
+        <Reveal delay={200}><AboutVisiMisi /></Reveal>
+        <Reveal delay={200}><PrinciplesSection /></Reveal>
+        <Reveal delay={200}><MembershipSteps /></Reveal>
+        <Reveal delay={200}><ActivitiesSection /></Reveal>
+        <Reveal delay={200}><FaqAndRegister /></Reveal>
       </main>
       <Footer />
     </>
