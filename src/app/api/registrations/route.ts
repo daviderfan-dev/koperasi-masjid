@@ -62,15 +62,16 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const created = await client.createIfNotExists({
+  const doc = {
     _id: docId,
     _type: 'memberRegistration',
-    fullName,
-    whatsapp,
-    serviceInterest,
-    status: 'PENDING',
-    createdAt: new Date().toISOString(),
-  });
+    fullName: name.trim(),
+    whatsapp: whatsapp.trim(),
+    serviceInterest: service.trim(),
+    status: 'new',
+    idempotencyKey: docId,
+    submittedAt: new Date().toISOString(),
+  };
 
   return NextResponse.json(
     { id: created._id, status: 'PENDING', duplicate: false },
