@@ -1,33 +1,87 @@
-import { SYARIAH, ayat } from "@/data/koperasiData";
+type HeroData = {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  backgroundImage?: {
+    asset?: {
+      url?: string;
+    };
+  };
+  backgroundImageUrl?: string;
+  overlayOpacity?: number;
+  primaryCtaText?: string;
+  secondaryCtaText?: string;
+};
 
-export default function HeroSection() {
+type HeroSectionProps = {
+  hero?: HeroData | null;
+};
+
+export default function HeroSection({ hero }: HeroSectionProps) {
+  const bgUrl = hero?.backgroundImageUrl || hero?.backgroundImage?.asset?.url || '';
+  const overlayAlpha = (hero?.overlayOpacity ?? 75) / 100;
+
+  const badge = hero?.badge || 'Koperasi Masjid As-Sholihin';
+  const title = hero?.title || 'Ekonomi umat yang berkah, bebas riba.';
+  const subtitle =
+    hero?.subtitle ||
+    'Bersama membangun ekonomi jamaah yang transparan, amanah, dan sesuai akad muamalah syariah.';
+  const primaryCtaText = hero?.primaryCtaText || 'Daftar Sekarang';
+  const secondaryCtaText = hero?.secondaryCtaText || 'Pelajari Akad';
+
   return (
-    <section className="overflow-hidden bg-hijau text-white">
-      <div className="wrap grid items-center gap-10 md:grid-cols-[1.2fr_1fr] md:gap-12">
-        <div>
-          <p className="enter mb-4 text-emas">Dikelola jamaah, untuk jamaah</p>
-          <h1 className="enter text-[2.25rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl" style={{ animationDelay: "60ms" }}>
-            Ekonomi umat yang berkah{SYARIAH && ", bebas riba."}
-          </h1>
-          <p className="enter my-6 max-w-[60ch] text-base text-white/80 sm:text-lg" style={{ animationDelay: "120ms" }}>
-            Menabung, mengembangkan usaha, dan saling membantu lewat koperasi yang tumbuh dari lingkungan Masjid As-Sholihin.
-          </p>
-          <div className="enter flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
-            <a href="#daftar" className="btn !bg-emas !text-hijau hover:!bg-white">Daftar jadi anggota</a>
-            <a href="#layanan" className="btn !bg-transparent border border-white/40 hover:!bg-white/10">Lihat layanan</a>
-          </div>
-        </div>
-        {/* Ganti dengan foto: <Image src="/masjid.jpg" fill alt="Masjid As-Sholihin" className="object-cover" /> */}
-        <div aria-hidden className="enter relative mx-auto aspect-[4/5] w-full max-w-[17rem] overflow-hidden rounded-t-full border-[10px] border-emas/90 bg-gradient-to-b from-daun to-mint sm:max-w-sm" style={{ animationDelay: "120ms" }}>
-          <div className="absolute inset-x-0 bottom-0 mx-auto h-2/5 w-3/4 rounded-t-full bg-hijau" />
+    <section
+      className="relative overflow-hidden bg-[#0F3D2E] text-white"
+      style={
+        bgUrl
+          ? {
+            backgroundImage: `url(${bgUrl})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }
+          : undefined
+      }
+    >
+      {/* Layer Overlay Hijau Tema (tidak menghalangi klik CTA) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: `linear-gradient(135deg, rgba(15, 61, 46, ${overlayAlpha}) 0%, rgba(15, 61, 46, ${Math.min(
+            overlayAlpha + 0.12,
+            0.95
+          )}) 100%)`,
+        }}
+      />
+
+      {/* Konten Hero & CTA */}
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <span className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur-sm">
+          {badge}
+        </span>
+
+        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+          {title}
+        </h1>
+
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
+          {subtitle}
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a
+            href="#daftar"
+            className="rounded-xl bg-[#D4A017] px-6 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:opacity-90"
+          >
+            {primaryCtaText}
+          </a>
+          <a
+            href="#prinsip"
+            className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+          >
+            {secondaryCtaText}
+          </a>
         </div>
       </div>
-      {SYARIAH && (
-        <div className="border-t border-white/10 bg-black/20 px-4 py-4 text-center text-sm">
-          <p className="italic">“{ayat.teks}”</p>
-          <p className="text-emas">{ayat.sumber}</p>
-        </div>
-      )}
     </section>
   );
 }
