@@ -2,9 +2,23 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, Compass, Shield, Users } from "lucide-react";
-import { misi, pengurus, visi } from "@/data/koperasiData";
+import { misi as defaultMisi, pengurus as defaultPengurus, visi as defaultVisi } from "@/data/koperasiData";
 
 type RoleFilter = "all" | "harian" | "pengawas";
+
+export interface PengurusItem {
+  nama: string;
+  jabatan: string;
+  kelompok?: "pengurus" | "pengawas";
+}
+
+interface AboutVisiMisiProps {
+  visiText?: string;
+  misiList?: string[];
+  managementTitle?: string;
+  managementSubtitle?: string;
+  pengurusList?: PengurusItem[];
+}
 
 function getInitials(name: string) {
   return name
@@ -14,18 +28,31 @@ function getInitials(name: string) {
     .join("");
 }
 
-export default function AboutVisiMisi() {
+export default function AboutVisiMisi({
+  visiText,
+  misiList,
+  managementTitle,
+  managementSubtitle,
+  pengurusList,
+}: AboutVisiMisiProps) {
   const [filter, setFilter] = useState<RoleFilter>("all");
 
+  const activeVisi = visiText || defaultVisi;
+  const activeMisi = misiList && misiList.length > 0 ? misiList : defaultMisi;
+  const activePengurus = pengurusList && pengurusList.length > 0 ? pengurusList : defaultPengurus;
+
   const filteredPengurus = useMemo(() => {
-    if (filter === "all") return pengurus;
-    return pengurus.filter((item) => {
+    if (filter === "all") return activePengurus;
+    return activePengurus.filter((item) => {
+      if ("kelompok" in item && item.kelompok) {
+        return filter === "pengawas" ? item.kelompok === "pengawas" : item.kelompok === "pengurus";
+      }
       const role = item.jabatan.toLowerCase();
       const isSupervisory =
         role.includes("pengawas") || role.includes("syariah") || role.includes("dps");
       return filter === "pengawas" ? isSupervisory : !isSupervisory;
     });
-  }, [filter]);
+  }, [filter, activePengurus]);
 
   return (
     <section id="profil" className="bg-hijau py-16 text-white sm:py-24">
@@ -37,7 +64,7 @@ export default function AboutVisiMisi() {
               <span>Visi Koperasi</span>
             </div>
             <h2 className="mt-4 text-xl font-bold leading-snug tracking-tight sm:text-2xl">
-              {visi}
+              {activeVisi}
             </h2>
           </div>
 
@@ -47,7 +74,7 @@ export default function AboutVisiMisi() {
               <span>Misi Utama</span>
             </div>
             <ul className="mt-4 space-y-3.5">
-              {misi.map((point) => (
+              {activeMisi.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-white/90">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emas" />
                   <span>{point}</span>
@@ -64,8 +91,12 @@ export default function AboutVisiMisi() {
                 <Users className="h-4 w-4" />
               </span>
               <div>
-                <h3 className="text-lg font-bold tracking-tight">Struktur Pengurus & Pengawas</h3>
-                <p className="text-xs text-white/70">Tata kelola terbuka untuk anggota jamaah</p>
+                <h3 className="text-lg font-bold tracking-tight">
+                  {managementTitle || "Struktur Pengurus & Pengawas"}
+                </h3>
+                <p className="text-xs text-white/70">
+                  {managementSubtitle || "Tata kelola terbuka untuk anggota jamaah"}
+                </p>
               </div>
             </div>
 
@@ -81,9 +112,7 @@ export default function AboutVisiMisi() {
                   key={key}
                   type="button"
                   onClick={() => setFilter(key)}
-                  className={`rounded-lg px-3 py-1.5 transition focus-visible:outline-2 focus-visible:outline-emas ${filter === key
-                      ? "bg-emas text-hijau"
-                      : "text-white/80 hover:text-white"
+                  className={`rounded-lg px-3 py-1.5 transition focus-visible:outline-2 focus-visible:outline-emas ${filter === key ? "bg-emas text-hijau" : "text-white/80 hover:text-white"
                     }`}
                 >
                   {label}
@@ -93,9 +122,9 @@ export default function AboutVisiMisi() {
           </div>
 
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPengurus.map((org) => (
+            {filteredPengurus.map((org, idx) => (
               <article
-                key={`${org.jabatan}-${org.nama}`}
+                key={`${org.jabatan}-${org.nama}-${idx}`}
                 className="card-active flex items-center gap-3.5 rounded-2xl border border-white/12 bg-white/[0.05] p-4"
               >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emas/20 text-xs font-bold text-emas">

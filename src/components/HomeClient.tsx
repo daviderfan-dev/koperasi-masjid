@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import AboutVisiMisi from "@/components/AboutVisiMisi";
+import AboutVisiMisi, { type PengurusItem } from "@/components/AboutVisiMisi";
 import ActivitiesSection from "@/components/ActivitiesSection";
 import FaqAndRegister from "@/components/FaqAndRegister";
 import Footer from "@/components/Footer";
@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import PrinciplesSection from "@/components/PrinciplesSection";
 import Reveal from "@/components/Reveal";
 import { ServicesSection } from "@/components/ServicesSection";
+import type { ManagementData } from "@/sanity/lib/getManagementData";
 
 type SiteSettings = {
   siteName?: string;
@@ -20,10 +21,24 @@ type SiteSettings = {
 
 type HomeClientProps = {
   settings?: SiteSettings | null;
+  management?: ManagementData | null;
 };
 
-export default function HomeClient({ settings }: HomeClientProps) {
+export default function HomeClient({ settings, management }: HomeClientProps) {
   const [selectedService, setSelectedService] = useState<string>("");
+
+  const pengurusList: PengurusItem[] = [
+    ...(management?.pengurus?.map((p) => ({
+      nama: p.name,
+      jabatan: p.role,
+      kelompok: "pengurus" as const,
+    })) ?? []),
+    ...(management?.pengawas?.map((p) => ({
+      nama: p.name,
+      jabatan: p.role,
+      kelompok: "pengawas" as const,
+    })) ?? []),
+  ];
 
   return (
     <>
@@ -44,7 +59,11 @@ export default function HomeClient({ settings }: HomeClientProps) {
         </Reveal>
 
         <Reveal delay={120}>
-          <AboutVisiMisi />
+          <AboutVisiMisi
+            managementTitle={management?.title}
+            managementSubtitle={management?.subtitle}
+            pengurusList={pengurusList}
+          />
         </Reveal>
 
         <Reveal delay={140}>
