@@ -5,6 +5,15 @@ export const structure: StructureResolver = (S) =>
     .title('Dashboard Koperasi')
     .items([
       S.listItem()
+        .title('0. Identitas & Logo Website')
+        .id('siteSettings')
+        .child(
+          S.document()
+            .schemaType('siteSettings')
+            .documentId('siteSettings')
+            .title('Identitas & Logo Website')
+        ),
+      S.listItem()
         .title('1. Hero & Banner Utama')
         .id('heroSection')
         .child(S.document().schemaType('heroSection').documentId('heroSection').title('Hero & Banner Utama')),

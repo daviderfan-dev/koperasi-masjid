@@ -3,11 +3,24 @@ import { KOPERASI_INFO } from "@/data/koperasiData";
 
 const COPYRIGHT_YEAR = 2026;
 
-export default function Footer() {
+type SiteSettings = {
+  siteName?: string;
+  logoUrl?: string;
+  logoAssetUrl?: string;
+};
+
+type FooterProps = {
+  settings?: SiteSettings | null;
+};
+
+export default function Footer({ settings }: FooterProps) {
+  const logoSrc = settings?.logoUrl || settings?.logoAssetUrl || "";
+  const siteName = settings?.siteName || KOPERASI_INFO.name;
+
   const cleanWa = KOPERASI_INFO.whatsappNumber.replace(/\D/g, "");
   const waHref = cleanWa
     ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
-      `Assalamu'alaikum Pengurus ${KOPERASI_INFO.name}, saya ingin bertanya terkait keanggotaan.`
+      `Assalamu'alaikum Pengurus ${siteName}, saya ingin bertanya terkait keanggotaan.`
     )}`
     : "#daftar";
 
@@ -16,9 +29,17 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-3 md:col-span-5">
-            <div className="inline-flex items-center gap-2 text-base font-bold tracking-tight">
-              <Building2 className="h-5 w-5 text-emas" />
-              <span>{KOPERASI_INFO.name}</span>
+            <div className="inline-flex items-center gap-2.5 text-base font-bold tracking-tight">
+              {logoSrc ? (
+                <img
+                  src={logoSrc}
+                  alt={`Logo ${siteName}`}
+                  className="h-9 w-9 shrink-0 rounded-md bg-white/10 object-contain p-0.5"
+                />
+              ) : (
+                <Building2 className="h-5 w-5 text-emas" />
+              )}
+              <span>{siteName}</span>
             </div>
             <p className="text-sm leading-relaxed text-white/75">
               Ekonomi umat yang berkah, bebas riba, dan dikelola secara terbuka untuk jamaah.
@@ -72,7 +93,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60">
           <p>
-            © {COPYRIGHT_YEAR} {KOPERASI_INFO.name}. Seluruh hak cipta dilindungi.
+            © {COPYRIGHT_YEAR} {siteName}. Seluruh hak cipta dilindungi.
           </p>
           <p>Berbasis akad muamalah terbuka untuk jamaah.</p>
         </div>
