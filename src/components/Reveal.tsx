@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
-  delay?: number; // Opsi untuk menunda animasi (dalam milidetik)
+  delay?: number;
 }
 
 export default function Reveal({ children, delay = 0 }: RevealProps) {
@@ -12,37 +12,45 @@ export default function Reveal({ children, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Membuat 'pengamat' untuk mengecek apakah elemen sudah masuk ke area layar (viewport)
+    const node = ref.current;
+    if (!node) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      const frame = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Hentikan pengamatan setelah elemen muncul (agar animasi tidak berulang-ulang)
-          if (ref.current) observer.unobserve(ref.current);
+          observer.unobserve(entry.target);
         }
       },
       {
-        threshold: 0.1, // Animasi terpicu saat 10% bagian elemen sudah terlihat di layar
-        rootMargin: "0px 0px -50px 0px" // Sedikit margin agar animasi terasa lebih natural
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px",
       }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    observer.observe(node);
 
     return () => {
-      if (ref.current) observer.unobserve(ref.current);
+      observer.unobserve(node);
+      observer.disconnect();
     };
   }, []);
 
   return (
     <div
       ref={ref}
-      // Tailwind magic: Transisi halus selama 1 detik
-      className={`transition-all duration-1000 ease-out ${isVisible
-        ? "opacity-100 translate-y-0" // Posisi akhir (terlihat & di tempat asal)
-        : "opacity-0 translate-y-16"  // Posisi awal (transparan & turun 64px)
+      className={`motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${isVisible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 motion-safe:translate-y-6"
         }`}
       style={{ transitionDelay: `${delay}ms` }}
     >

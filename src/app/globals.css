@@ -39,3 +39,42 @@ section { scroll-margin-top: 5rem; }
   }
 }
 .tnum { font-variant-numeric: tabular-nums; }
+
+@layer base {
+  :root {
+    --surface-canvas: #f7f8f5;
+    --surface-card: #ffffff;
+    --surface-mint: #eef4f0;
+    --ink-primary: #123c29;
+    --ink-secondary: #4b5550;
+    --border-hairline: rgba(18, 60, 41, 0.12);
+    --accent-gold: #d4a024;
+  }
+}
+
+.card-active {
+  border: 1px solid var(--border-hairline);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 160ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.card-active:hover {
+  transform: translateY(-2px);
+  border-color: rgba(18, 60, 41, 0.28);
+  box-shadow: 0 12px 28px -18px rgba(18, 60, 41, 0.35);
+}
+
+.card-active:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-active,
+  .card-active:hover,
+  .card-active:active {
+    transition: none;
+    transform: none;
+  }
+}
