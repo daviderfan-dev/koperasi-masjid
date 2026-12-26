@@ -12,7 +12,7 @@ export const info = {
 
 export const menu = [
   ["Layanan", "#layanan"],
-  ["Tentang", "#tentang"],
+  ["Tentang", "#profil"],
   ["Kegiatan", "#kegiatan"],
   ["Tanya jawab", "#faq"],
 ];

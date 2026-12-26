@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -10,42 +10,33 @@ type RevealProps = {
 
 export default function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [direction, setDirection] = useState<"down" | "up">("down");
-  const lastScrollYRef = useRef(0);
-
-  useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      setDirection(currentY >= lastScrollYRef.current ? "down" : "up");
-      lastScrollYRef.current = currentY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [visible, setVisible] = useState(false);
+  const [dir, setDir] = useState<"down" | "up">("down");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setIsVisible(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          setIsVisible(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setDir(entry.boundingClientRect.top >= 0 ? "down" : "up");
+            setVisible(true);
+          } else {
+            setDir(entry.boundingClientRect.top < 0 ? "up" : "down");
+            setVisible(false);
+          }
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -24px 0px",
       }
     );
 
@@ -53,14 +44,15 @@ export default function Reveal({ children, delay = 0, className = "" }: RevealPr
     return () => observer.disconnect();
   }, []);
 
-  const hiddenOffset = direction === "down" ? "translate-y-6" : "-translate-y-6";
+  const style = { "--reveal-delay": `${visible ? delay : 0}ms` } as CSSProperties;
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
-      className={`transform-gpu transition-all duration-500 ease-out motion-reduce:transform-none motion-reduce:transition-none ${isVisible ? "opacity-100 translate-y-0" : `opacity-0 ${hiddenOffset}`
-        } ${className}`}
+      data-reveal={dir}
+      data-visible={visible ? "true" : "false"}
+      style={style}
+      className={className}
     >
       {children}
     </div>
