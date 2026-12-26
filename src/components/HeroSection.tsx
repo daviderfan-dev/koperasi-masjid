@@ -53,33 +53,35 @@ export default function HeroSection({ hero }: HeroSectionProps) {
         }}
       />
 
-      {/* Konten Hero & CTA */}
+      {/* Konten Hero & CTA (50% lebar container di desktop) */}
       <div className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <span className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur-sm">
-          {badge}
-        </span>
+        <div className="w-full lg:w-1/2">
+          <span className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur-sm">
+            {badge}
+          </span>
 
-        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-          {title}
-        </h1>
+          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+            {title}
+          </h1>
 
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-          {subtitle}
-        </p>
+          <p className="mt-5 text-base leading-relaxed text-white/90 md:text-lg">
+            {subtitle}
+          </p>
 
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a
-            href="#daftar"
-            className="rounded-xl bg-[#D4A017] px-6 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:opacity-90"
-          >
-            {primaryCtaText}
-          </a>
-          <a
-            href="#prinsip"
-            className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-          >
-            {secondaryCtaText}
-          </a>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href="#daftar"
+              className="rounded-xl bg-[#D4A017] px-6 py-3 text-sm font-semibold text-[#0F3D2E] transition hover:opacity-90"
+            >
+              {primaryCtaText}
+            </a>
+            <a
+              href="#prinsip"
+              className="rounded-xl border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              {secondaryCtaText}
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -2,57 +2,65 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-interface RevealProps {
+type RevealProps = {
   children: ReactNode;
   delay?: number;
-}
+  className?: string;
+};
 
-export default function Reveal({ children, delay = 0 }: RevealProps) {
-  const [isVisible, setIsVisible] = useState(false);
+export default function Reveal({ children, delay = 0, className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [direction, setDirection] = useState<"down" | "up">("down");
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
+    lastScrollYRef.current = window.scrollY;
 
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      setDirection(currentY >= lastScrollYRef.current ? "down" : "up");
+      lastScrollYRef.current = currentY;
+    };
 
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-      const frame = window.requestAnimationFrame(() => setIsVisible(true));
-      return () => window.cancelAnimationFrame(frame);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setIsVisible(true);
+      return;
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsVisible(entry.isIntersecting);
+        });
       },
       {
-        threshold: 0.1,
+        threshold: 0.12,
         rootMargin: "0px 0px -40px 0px",
       }
     );
 
-    observer.observe(node);
-
-    return () => {
-      observer.unobserve(node);
-      observer.disconnect();
-    };
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
+
+  const hiddenOffset = direction === "down" ? "translate-y-6" : "-translate-y-6";
 
   return (
     <div
       ref={ref}
-      className={`motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 motion-safe:translate-y-6"
-        }`}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}
+      className={`transform-gpu transition-all duration-500 ease-out motion-reduce:transform-none motion-reduce:transition-none ${isVisible ? "opacity-100 translate-y-0" : `opacity-0 ${hiddenOffset}`
+        } ${className}`}
     >
       {children}
     </div>

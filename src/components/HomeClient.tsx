@@ -13,6 +13,7 @@ import Reveal from "@/components/Reveal";
 import { ServicesSection } from "@/components/ServicesSection";
 import type { HeroData } from "@/sanity/lib/getHeroData";
 import type { ManagementData } from "@/sanity/lib/getManagementData";
+import WhatsAppPopup from "@/components/WhatsAppPopup";
 
 type SiteSettings = {
   siteName?: string;
@@ -86,6 +87,7 @@ export default function HomeClient({ settings, management, hero }: HomeClientPro
       </main>
 
       <Footer settings={settings} />
+      <WhatsAppPopup />
     </>
   );
 }
