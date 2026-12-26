@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { MessageCircle, Send, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUp, MessageCircle, Send, X } from "lucide-react";
 
-const WA_NUMBER = "6281332334058"; // Ganti dengan nomor WA pengelola (format internasional tanpa +)
+const WA_NUMBER = "6281234567890"; // Ganti dengan nomor WA pengelola (format internasional tanpa +)
 
 const QUICK_TOPICS = [
   "Info pendaftaran anggota",
@@ -13,9 +13,23 @@ const QUICK_TOPICS = [
 
 export default function WhatsAppPopup() {
   const [open, setOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const [message, setMessage] = useState(
     "Assalamu'alaikum, saya ingin bertanya terkait layanan Koperasi Masjid As-Sholihin."
   );
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowScrollTop(window.scrollY > 320);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const waUrl = `https://wa.me/$6281332334058?text=${encodeURIComponent(message)}`;
 
@@ -80,16 +94,30 @@ export default function WhatsAppPopup() {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-label="Buka chat WhatsApp pengelola"
-        className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#15803D] active:scale-[0.96]"
-      >
-        <MessageCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">Chat Pengelola</span>
-      </button>
+      <div className="flex items-center gap-2.5">
+        {showScrollTop && (
+          <button
+            type="button"
+            onClick={handleScrollTop}
+            aria-label="Gulir ke halaman paling atas"
+            title="Ke atas"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#0F3D2E]/15 bg-white text-[#0F3D2E] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#eaf4ee] active:scale-[0.95]"
+          >
+            <ArrowUp className="h-5 w-5" />
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-label="Buka chat WhatsApp pengelola"
+          className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#15803D] active:scale-[0.96]"
+        >
+          <MessageCircle className="h-5 w-5" />
+          <span className="hidden sm:inline">Chat Pengelola</span>
+        </button>
+      </div>
     </div>
   );
 }
