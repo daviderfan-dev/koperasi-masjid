@@ -78,3 +78,27 @@ section { scroll-margin-top: 5rem; }
     transform: none;
   }
 }
+
+@layer components {
+  .nav-link-interactive {
+    @apply relative inline-flex items-center justify-center whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition-all duration-150 select-none;
+    @apply active:scale-[0.96] active:bg-hijau/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas;
+  }
+
+  .nav-link-interactive::after {
+    content: "";
+    @apply absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-emas transition-all duration-200;
+  }
+
+  .nav-link-interactive:hover::after,
+  .nav-link-interactive[aria-current="page"]::after {
+    @apply w-3/5;
+  }
+
+  .header-cta-daftar {
+    @apply inline-flex items-center justify-center text-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold leading-none;
+    @apply transition-all duration-150 select-none;
+    @apply hover:brightness-105 active:scale-[0.96] active:brightness-95;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emas;
+  }
+}

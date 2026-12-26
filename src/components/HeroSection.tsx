@@ -1,4 +1,4 @@
-type HeroData = {
+export type HeroData = {
   badge?: string;
   title?: string;
   subtitle?: string;

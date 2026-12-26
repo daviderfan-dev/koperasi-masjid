@@ -55,7 +55,7 @@ export default function AboutVisiMisi({
   }, [filter, activePengurus]);
 
   return (
-    <section id="profil" className="bg-hijau py-16 text-white sm:py-24">
+    <section id="profil" className=" scroll-mt-20 bg-hijau py-16 text-white sm:py-24">
       <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="card-active rounded-3xl border border-white/15 bg-white/[0.06] p-6 sm:p-8 lg:col-span-7">

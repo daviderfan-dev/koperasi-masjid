@@ -11,6 +11,7 @@ import Navbar from "@/components/Navbar";
 import PrinciplesSection from "@/components/PrinciplesSection";
 import Reveal from "@/components/Reveal";
 import { ServicesSection } from "@/components/ServicesSection";
+import type { HeroData } from "@/sanity/lib/getHeroData";
 import type { ManagementData } from "@/sanity/lib/getManagementData";
 
 type SiteSettings = {
@@ -22,9 +23,10 @@ type SiteSettings = {
 type HomeClientProps = {
   settings?: SiteSettings | null;
   management?: ManagementData | null;
+  hero?: HeroData | null;
 };
 
-export default function HomeClient({ settings, management }: HomeClientProps) {
+export default function HomeClient({ settings, management, hero }: HomeClientProps) {
   const [selectedService, setSelectedService] = useState<string>("");
 
   const pengurusList: PengurusItem[] = [
@@ -52,7 +54,7 @@ export default function HomeClient({ settings, management }: HomeClientProps) {
       <Navbar settings={settings} />
 
       <main id="main-content">
-        <HeroSection />
+        <HeroSection hero={hero} />
 
         <Reveal delay={80}>
           <ServicesSection onSelectService={setSelectedService} />
